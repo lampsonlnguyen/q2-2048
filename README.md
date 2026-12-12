@@ -2,6 +2,18 @@
 
 A native card app for the Shanling Q2, based on Gabriele Cirulli's 2048. Join matching tiles to reach 2048, then choose **Keep playing** to go higher.
 
+<!-- q2-readme-screenshots -->
+## Screenshots
+
+Actual game renderer output at 375 × 320 (host capture).
+
+<p align="center">
+  <img src="docs/screenshots/dark.png" width="300" alt="2048 in dark mode">
+  <img src="docs/screenshots/light.png" width="300" alt="2048 in light mode">
+</p>
+
+<!-- /q2-readme-screenshots -->
+
 ## Install
 
 1. Extract `q2-2048.zip` into the root of the SD card. The extracted paths should include `.2048/q2app` and `.2048/q2-2048`. Your file browser may hide the folder because its name begins with a dot.
