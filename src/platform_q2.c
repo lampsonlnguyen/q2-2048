@@ -41,8 +41,10 @@ __asm__(".text\n.set noreorder\n.globl sc\nsc:\n"
 #define MSG_DONTWAIT 0x40
 
 #define INPUT_SOCKET "/tmp/q2-2048.input.sock"
-#define SAVE_FILE "/mnt/mmc/.2048/state"
-#define SAVE_TEMP "/mnt/mmc/.2048/state.new"
+#define Q2_APP_ID "2048"
+#include "q2_app_dir_fs.h"
+#define SAVE_FILE q2_app_path("state")
+#define SAVE_TEMP q2_app_path("state.new")
 #define SAVE_VERSION 0x51323031u
 
 struct savefile {
@@ -199,8 +201,9 @@ static int config_light(int fallback)
     return fallback;
 }
 
-int q2_main(void)
+int q2_main(int argc, char **argv)
 {
+    q2_app_dir_init(argc, argv);
     unsigned var[40], fix[17];
     int fb = (int)sc(SYS_open, (long)"/dev/fb0", O_RDWR | O_CLOEXEC, 0, 0, 0, 0);
     if (fb < 0 || sc(SYS_ioctl, fb, FBIOGET_VSCREENINFO, (long)var, 0, 0, 0) ||
