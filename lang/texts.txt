@@ -1,0 +1,17 @@
+# sizes 20 17 15 13 11
+Resume	20	187
+New game	20	187
+Exit	20	187
+Cancel	20	187
+Start over	20	187
+Keep playing	20	187
+Paused	20	225
+Start a new game?	20	225
+You reached 2048!	20	225
+No more moves	20	225
+Menu	20	90
+Score	20	96
+Best	20	96
+Save failed	20	100
+Wheel	20	100
++ Centre	20	100

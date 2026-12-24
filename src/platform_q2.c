@@ -2,6 +2,7 @@
  * See ../LICENSE.txt.
  */
 #include "screen.h"
+#include "q2_lang.h"
 
 long sc(long n, long a, long b, long c, long d, long e, long f);
 __asm__(".text\n.set noreorder\n.globl sc\nsc:\n"
@@ -71,6 +72,25 @@ void *memcpy(void *dest, const void *src, __SIZE_TYPE__ length)
     while (length--)
         *d++ = *s++;
     return dest;
+}
+
+/* For q2_lang: a whole file, at most cap bytes. */
+static long read_file(const char *path, void *to, unsigned long cap)
+{
+    int fd = (int)sc(SYS_open, (long)path, O_CLOEXEC, 0, 0, 0, 0);
+    if (fd < 0)
+        return -1;
+    unsigned long n = 0;
+    while (n < cap) {
+        long got = sc(SYS_read, fd, (long)((char *)to + n), (long)(cap - n), 0, 0, 0);
+        if (got == -4) /* EINTR */
+            continue;
+        if (got <= 0)
+            break;
+        n += (unsigned long)got;
+    }
+    sc(SYS_close, fd, 0, 0, 0, 0, 0);
+    return (long)n;
 }
 
 static void load(void)
@@ -204,6 +224,7 @@ static int config_light(int fallback)
 int q2_main(int argc, char **argv)
 {
     q2_app_dir_init(argc, argv);
+    q2l_init(read_file, "/mnt/data", q2_app_path("lang"));
     unsigned var[40], fix[17];
     int fb = (int)sc(SYS_open, (long)"/dev/fb0", O_RDWR | O_CLOEXEC, 0, 0, 0, 0);
     if (fb < 0 || sc(SYS_ioctl, fb, FBIOGET_VSCREENINFO, (long)var, 0, 0, 0) ||

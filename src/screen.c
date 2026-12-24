@@ -1,5 +1,6 @@
 #include "screen.h"
 #include "font.h"
+#include "q2_lang.h"
 
 enum {
     BACKGROUND = 0xfaf8ef, GRID = 0xbbada0, BROWN = 0x776e65,
@@ -18,8 +19,27 @@ static void fill(u32 *pixels, unsigned stride, struct rect area, u32 color)
     }
 }
 
+struct ink { u32 *pixels; unsigned stride; u32 color; };
+
+static void put(void *context, int x, int y, unsigned alpha)
+{
+    const struct ink *ink = context;
+    if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT)
+        return;
+    u32 *pixel = ink->pixels + (unsigned)x * ink->stride + HEIGHT - 1 - y;
+    *pixel = q2l_blend(*pixel, ink->color, alpha);
+}
+
 static void text(u32 *pixels, unsigned stride, struct rect area, const char *str, u32 color)
 {
+    const char *translated = q2l_tr(str);
+    if (translated) {
+        struct ink ink = {pixels, stride, color};
+        int size = q2l_fit(translated, 20, area.w - (area.w > 100 ? 10 : 0));
+        q2l_draw(translated, size, area.x + (area.w - q2l_width(translated, size)) / 2,
+                 area.y + (area.h - q2l_height(size)) / 2, put, &ink);
+        return;
+    }
     int width = 0;
     for (const char *p = str; *p; ++p)
         width += f20_adv[*p - 32];
