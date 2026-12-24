@@ -60,3 +60,7 @@ git push origin v1.0.1
 ```
 
 Once the build and package checks pass, Actions creates the release and attaches **q2-2048.zip** directly. Re-running the tag build replaces that release's ZIP. Branch pushes and manual branch builds only save Actions artifacts.
+
+## Languages
+
+The game shows the language Q2 Pod is set to, in 33 languages, and carries its own translations. See [lang/README.md](lang/README.md) to correct one.
